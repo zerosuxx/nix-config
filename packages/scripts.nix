@@ -22,6 +22,7 @@ pkgs: with pkgs; [
 
     for directory in "''${directories[@]}"; do
       [[ -d "$directory" ]] || continue
+      [[ "$directory" == ".git/" ]] && continue
       git_root=$(git -C "$directory" rev-parse --show-cdup 2>/dev/null) || continue
       [[ -z "$git_root" ]] || continue
 
