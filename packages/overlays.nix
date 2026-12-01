@@ -30,6 +30,7 @@ final: prev: {
   helmfile         = unstable.helmfile;
   k9s              = unstable.k9s;
   oci-cli          = unstable.oci-cli;
+  pingu            = unstable.pingu;
   ruby_4_0         = unstable.ruby_4_0;
 
   bws            = zerosuxx.bws;

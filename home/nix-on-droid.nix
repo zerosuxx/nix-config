@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 let
   termuxPing = (pkgs.writeShellScriptBin "ping" ''
-    exec /system/bin/ping "$@"
+    exec "''${TERMUX_PING_COMMAND:-${pkgs.pingu}/bin/pingu}" "$@"
   '').overrideAttrs (old: {
     meta = (old.meta or { }) // { priority = 1; };
   });
