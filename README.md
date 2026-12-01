@@ -113,8 +113,8 @@ export ZSH_COMMIT_PROVIDER=claude
 
 The persistent defaults are set in `home/variables.nix`; apply changes with `rld`
 and start a new login shell. Optional model overrides are
-`ZSH_CLAUDE_COMMIT_MODEL` (default: `haiku`) and `ZSH_AGY_COMMIT_MODEL` (default:
-`gemini-3.8-flash-low`). `ZSH_CLAUDE_COMMIT_MAX_DIFF_BYTES` limits the diff
+`ZSH_CLAUDE_COMMIT_MODEL` (default: `haiku`) and `ZSH_AGY_COMMIT_MODEL` (unset by
+default, so `agy` chooses its configured model). `ZSH_CLAUDE_COMMIT_MAX_DIFF_BYTES` limits the diff
 body for either provider (default: `100000` bytes).
 
 ### Update flake
