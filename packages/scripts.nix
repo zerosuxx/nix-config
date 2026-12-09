@@ -32,6 +32,8 @@ pkgs: with pkgs; [
         failed=1
       fi
       git -C "$directory" status --short --branch || failed=1
+      printf 'worktrees:\n'
+      git -C "$directory" worktree list || failed=1
       printf '\n'
     done
 
