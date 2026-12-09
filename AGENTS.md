@@ -141,3 +141,4 @@ expanded command there, or ask the user to run `rld` themselves.
 
 - Nix files end with a trailing newline.
 - Commit messages follow the existing style: `fix:`, `chore:`, `feat:` prefixes.
+- After editing Nix files, run `nix-instantiate --parse <file>` and `statix check <file>` before finishing. Resolve any errors reported by either check.

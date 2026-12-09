@@ -44,7 +44,7 @@ pkgs: with pkgs; [
     set -uo pipefail
 
     failed=0
-    while IFS= read -r -d '' directory; do
+    while IFS= read -r -d $'\0' directory; do
       prefix=$(git -C "$directory" rev-parse --show-prefix 2>/dev/null) || continue
       [[ -z "$prefix" ]] || continue
 
