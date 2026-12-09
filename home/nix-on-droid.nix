@@ -30,7 +30,7 @@ in
 
     home.activation.termuxInit = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run sh -c 'mkdir -p "$HOME/.termux" && \
-        { [ -f "$HOME/.termux/termux.properties" ] || \
+        { cmp -s "${builtins.toString ../dotfiles/termux/termux.properties}" "$HOME/.termux/termux.properties" || \
           cat "${builtins.toString ../dotfiles/termux/termux.properties}" > "$HOME/.termux/termux.properties"; } && \
         { [ -f "$HOME/.termux/colors.properties" ] || \
           cat "${builtins.toString ../dotfiles/termux/colors.properties}" > "$HOME/.termux/colors.properties"; }'
