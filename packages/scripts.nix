@@ -39,6 +39,31 @@ pkgs: with pkgs; [
 
     exit "$failed"
   '')
+
+  (writeShellScriptBin "ggpra" ''
+    set -uo pipefail
+
+    failed=0
+    while IFS= read -r -d '' directory; do
+      prefix=$(git -C "$directory" rev-parse --show-prefix 2>/dev/null) || continue
+      [[ -z "$prefix" ]] || continue
+
+      printf '=== %s ===\n' "$directory"
+      upstream=$(git -C "$directory" rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null) || {
+        printf 'warning: no upstream configured for %s\n\n' "$directory" >&2
+        failed=1
+        continue
+      }
+      printf 'rebasing onto %s\n' "$upstream"
+      if ! git -C "$directory" pull --rebase --autostash; then
+        printf 'warning: failed to update %s\n' "$directory" >&2
+        failed=1
+      fi
+      printf '\n'
+    done < <(find . -type d -name .git -prune -o -type d -print0)
+
+    exit "$failed"
+  '')
   
   (writeShellScriptBin "kube-merge-config" ''
     KUBECONFIG=~/.kube/config:$1 kubectl config view --flatten
