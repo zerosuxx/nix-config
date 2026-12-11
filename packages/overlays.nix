@@ -28,7 +28,6 @@ final: prev: {
   goreleaser       = unstable.goreleaser;
   google-cloud-sdk = unstable.google-cloud-sdk;
   helmfile         = unstable.helmfile;
-  k9s              = unstable.k9s;
   oci-cli          = unstable.oci-cli;
   pingu            = unstable.pingu;
   ruby_4_0         = unstable.ruby_4_0;
@@ -51,6 +50,7 @@ final: prev: {
   claude-code        = master.claude-code;
   codex              = master.codex;
   go-master          = master.go;
+  k9s                = master.k9s;
   terragrunt         = master.terragrunt;
 }
 // builtins.mapAttrs (name: source: sources.${source}.${name}) packageSources
