@@ -5,6 +5,8 @@ pkgs: with pkgs; [
     echo "sha256-$(curl -fL "$1" | openssl dgst -sha256 -binary | openssl base64 -)"
   '')
 
+  (writeShellScriptBin "npv" (builtins.readFile ../scripts/npv.sh))
+
   (writeShellScriptBin "docker-compose" ''
     docker compose --compatibility "$@"
   '')
