@@ -119,7 +119,51 @@ extract_manifest_version() {
   printf '%s\n' "$version_from_manifest"
 }
 
+resolve_legacy_package_path() {
+  local all_packages package_binding package_file_path
+
+  all_packages=$(fetch_file pkgs/top-level/all-packages.nix) || return 1
+  package_binding=$(awk -v package="$package" '
+    /^  [^ ]/ && $1 == package && $2 == "=" {
+      value = $3
+      sub(/;$/, "", value)
+      print value
+      exit
+    }
+  ' <<< "$all_packages")
+
+  if [[ $package_binding == callPackage ]]; then
+    package_file_path=$(awk -v package="$package" '
+      /^  [^ ]/ && $1 == package && $2 == "=" && $3 == "callPackage" {
+        print $4
+        exit
+      }
+    ' <<< "$all_packages")
+  elif [[ $package_binding =~ ^[a-zA-Z0-9_]+$ ]]; then
+    package_file_path=$(awk -v attribute="$package_binding" '
+      index($0, attribute " = callPackage ") {
+        sub(/^.*callPackage /, "")
+        sub(/[[:space:]].*$/, "")
+        print
+        exit
+      }
+    ' <<< "$all_packages")
+  fi
+
+  [[ -n $package_file_path ]] || return 1
+  printf 'pkgs/%s\n' "${package_file_path#../}"
+}
+
 package_definition=$(fetch_file "$package_path") || package_definition=''
+
+if [[ -z $package_definition ]]; then
+  legacy_package_path=$(resolve_legacy_package_path) || legacy_package_path=''
+  if [[ -n $legacy_package_path ]]; then
+    package_path=$legacy_package_path
+    package_definition=$(fetch_file "$package_path") || package_definition=''
+  fi
+fi
+
 version=$(extract_version "$package_definition")
 
 if [[ -z $version ]]; then
